@@ -1,165 +1,110 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
-  <title>Marwan Alameer • Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header id="navbar" class="navbarrrr" aria-label="Primary navigation">
-    <div class="container nav-inner">
-      <a href="#hero" class="brand" aria-label="Go to top">Marwan Alameer</a>
-      <nav>
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#hero">Home</a></li>
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#projects">Projects</a></li>
-          <li><a class="nav-link" href="#skills">Skills</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode" aria-pressed="false">🌙</button>
-    </div>
-  </header>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Lubna Alfkeeh — Art Direction</title>
+    <meta name="description" content="An experimental, art-driven personal website for Lubna Alfkeeh." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,500;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div id="cursor"></div>
 
-  <main>
-    <section id="hero" class="section hero" aria-label="Introduction">
-      <div class="container grid-2">
-        <div>
-          <h1 class="display">Marwan Alameer</h1>
-          <p class="tagline">Creative Frontend Developer crafting clean, accessible, and performant web experiences.</p>
-          <div class="cta">
-            <a class="btn primary" href="#contact">Contact</a>
-            <a class="btn ghost" href="#projects">Projects</a>
+    <header class="site-header" aria-label="Primary navigation & brand">
+      <div class="shell">
+        <a class="logo" href="#top" aria-label="Go to top">Lubna Alfkeeh</a>
+        <nav class="nav">
+          <a href="#hero">Hero</a>
+          <a href="#manifesto">Manifesto</a>
+          <a href="#works">Works</a>
+          <a href="#presence">Presence</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: bold typographic statement layered over imagery -->
+      <section id="hero" class="hero" aria-label="Cinematic introduction">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="grain"></div>
+        </div>
+        <div class="hero-inner shell">
+          <h1 class="title-giant" data-reveal>
+            LUBNA<br />ALFKEEH
+          </h1>
+          <p class="kicker" data-reveal>
+            Art-driven web experiences. Editorial energy. Digital matter.
+          </p>
+        </div>
+      </section>
+
+      <!-- MANIFESTO: editorial block with asymmetric layout -->
+      <section id="manifesto" class="manifesto" aria-label="Artistic statement">
+        <div class="shell grid">
+          <div class="col text" data-reveal>
+            <h2 class="eyebrow">— Manifesto</h2>
+            <p class="lede">
+              I believe in the poetics of interaction, where interface becomes stage and code becomes choreography. I’m interested in rhythm, tension, silence, and contrast.
+            </p>
+            <p>
+              The work is not a grid of case studies. It’s a living essay: layered images, typographic scale, and motion that breathes. I embrace the unfinished edge—expressive, precise, and human.
+            </p>
           </div>
+          <figure class="col media" data-parallax="0.18" aria-label="Color field">
+            <div class="color-block"></div>
+            <figcaption>Color, light, and form</figcaption>
+          </figure>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="blob"></div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="about" class="section" aria-label="About me">
-      <div class="container">
-        <h2>About Me</h2>
-        <p class="lead reveal">I'm a passionate developer focused on delightful user interfaces and thoughtful interactions. I value simplicity, accessibility, and maintainable code. I enjoy transforming ideas into real products with HTML, CSS, and JavaScript.</p>
-        <div class="chips reveal" aria-label="Highlights">
-          <span class="chip">JavaScript</span>
-          <span class="chip">HTML5</span>
-          <span class="chip">CSS3</span>
-          <span class="chip">Responsive Design</span>
-          <span class="chip">Accessibility</span>
-        </div>
-      </div>
-    </section>
+      <!-- WORKS: image-led gallery with broken grid and blend modes -->
+      <section id="works" class="works" aria-label="Selected works as visual studies">
+        <div class="stack shell">
+          <article class="work" data-reveal>
+            <div class="frame"><div class="fx color-a"></div></div>
+            <h3 class="caption"><span>Study I</span><em>Deep Blue</em></h3>
+          </article>
 
-    <section id="projects" class="section alt" aria-label="Projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="cards">
-          <article class="card reveal">
-            <h3>Project One</h3>
-            <p>A modern task management web app with intuitive UX and offline-first capabilities.</p>
-            <p class="meta">Technologies: JavaScript, HTML, CSS</p>
-            <a class="btn small" href="#" aria-label="View Project One">View Project</a>
+          <article class="work offset" data-reveal>
+            <div class="frame"><div class="fx color-b"></div></div>
+            <h3 class="caption"><span>Study II</span><em>Grain + Geometry</em></h3>
           </article>
-          <article class="card reveal">
-            <h3>Project Two</h3>
-            <p>An e-commerce prototype featuring product search, cart interactions, and checkout flow.</p>
-            <p class="meta">Technologies: Vanilla JS, Web Components, CSS</p>
-            <a class="btn small" href="#" aria-label="View Project Two">View Project</a>
-          </article>
-          <article class="card reveal">
-            <h3>Project Three</h3>
-            <p>Responsive portfolio template emphasizing typography, motion, and accessibility.</p>
-            <p class="meta">Technologies: HTML, CSS, JavaScript</p>
-            <a class="btn small" href="#" aria-label="View Project Three">View Project</a>
-          </article>
-          <article class="card reveal">
-            <h3>Project Four</h3>
-            <p>Content-focused blog with client-side search and theme customization.</p>
-            <p class="meta">Technologies: JS, CSS, LocalStorage</p>
-            <a class="btn small" href="#" aria-label="View Project Four">View Project</a>
+
+          <article class="work" data-reveal>
+            <div class="frame"><div class="fx color-c"></div></div>
+            <h3 class="caption"><span>Study III</span><em>Sepia Motion</em></h3>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="skills" class="section" aria-label="Skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
-            <h3>Frontend</h3>
-            <ul>
-              <li>💻 JavaScript</li>
-              <li>🎨 CSS3</li>
-              <li>📐 HTML5</li>
-              <li>🧭 Accessibility (a11y)</li>
-            </ul>
+      <!-- PRESENCE / CONTACT: experimental layout with overlaps -->
+      <section id="presence" class="presence" aria-label="Contact & presence">
+        <div class="shell grid">
+          <div class="card contact" data-reveal>
+            <h2>Let’s build a poetic interface.</h2>
+            <a class="cta" href="mailto:hello@lubna.example">hello@lubna.example</a>
           </div>
-          <div class="skill-group reveal">
-            <h3>Backend</h3>
-            <ul>
-              <li>⚙️ Node.js</li>
-              <li>🗄️ Express</li>
-              <li>🐘 PostgreSQL</li>
-              <li>🧪 REST APIs</li>
-            </ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Tools</h3>
-            <ul>
-              <li>🛠️ Git</li>
-              <li>🧰 Docker</li>
-              <li>📦 Webpack</li>
-              <li>🧪 Jest</li>
-            </ul>
+          <div class="card socials" data-reveal>
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="Dribbble">Dribbble</a>
+            <a href="#" aria-label="GitHub">GitHub</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <section id="contact" class="section alt" aria-label="Contact form">
-      <div class="container">
-        <h2>Contact</h2>
-        <form id="contact-form" class="form reveal" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" required aria-required="true" />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required aria-required="true" />
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
-          </div>
-          <button type="submit" class="btn primary">Send</button>
-          <p id="form-message" role="alert" aria-live="polite"></p>
-        </form>
+    <footer class="site-footer" aria-label="Footer">
+      <div class="shell">
+        <p>© <span id="year"></span> Lubna Alfkeeh — Built as a digital art piece.</p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="footer" aria-label="Footer with social links">
-    <div class="container footer-inner">
-      <div class="social">
-        <a href="#" aria-label="GitHub">
-          <img src="assets/github.svg" alt="GitHub icon" width="24" height="24" />
-        </a>
-        <a href="#" aria-label="LinkedIn">
-          <img src="assets/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
-        </a>
-        <a href="mailto:marwan@example.com" aria-label="Email">📧</a>
-      </div>
-      <p>© 2026 Marwan Alameer. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="main.js"></script>
-</body>
+    <script src="main.js"></script>
+  </body>
 </html>

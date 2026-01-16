@@ -1,120 +1,108 @@
-// Dark/Light mode toggle with localStorage persistence
-// - Reads preferred theme from localStorage or system setting
-// - Applies to <html data-theme>
+/*
+  Experimental interactions for "Lubna Alfkeeh" — no frameworks.
+  Features:
+  - Cinematic page-load staging
+  - Scroll reveal via IntersectionObserver
+  - Parallax for elements with [data-parallax]
+  - Custom cursor with subtle inertia
+  - Smooth anchor scrolling (respects reduced motion)
+*/
+
 (function () {
-  const html = document.documentElement;
-  const toggleBtn = document.getElementById('theme-toggle');
-  const STORAGE_KEY = 'ma-theme';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
-    if (toggleBtn) toggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-  }
+  // Year in footer
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear().toString();
 
-  function getPreferredTheme() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  const current = getPreferredTheme();
-  applyTheme(current);
-
-  toggleBtn?.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem(STORAGE_KEY, next);
-    applyTheme(next);
+  // Page-load: mark ready for CSS-driven intro
+  window.addEventListener('load', () => {
+    document.body.classList.add('ready');
   });
-})();
 
-// Sticky navbar shadow and active link highlighting
-(function () {
-  const header = document.getElementById('navbar');
-  const links = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  // Smooth scroll for in-page anchors
+  document.addEventListener('click', (e) => {
+    const a = /** @type {HTMLElement} */(e.target);
+    if (!(a instanceof HTMLAnchorElement)) return;
+    const href = a.getAttribute('href');
+    if (!href || !href.startsWith('#') || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 20;
+    if (prefersReduced) {
+      window.scrollTo(0, top);
+    } else {
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }, false);
 
-  // Add subtle shadow when scrolling
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-revealed'));
+  }
+
+  // Parallax on scroll for elements with [data-parallax="factor"]
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  const factors = new WeakMap();
+  parallaxEls.forEach(el => {
+    const f = parseFloat(el.getAttribute('data-parallax') || '0.15');
+    factors.set(el, isFinite(f) ? f : 0.15);
+  });
+  let ticking = false;
   function onScroll() {
-    if (!header) return;
-    header.style.boxShadow = window.scrollY > 6 ? 'var(--shadow)' : 'none';
+    if (ticking || prefersReduced) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      parallaxEls.forEach((el) => {
+        const f = factors.get(el) || 0.15;
+        el.style.transform = `translate3d(0, ${y * f}px, 0)`;
+      });
+      ticking = false;
+    });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Active section highlighting using IntersectionObserver
-  // Observes sections and updates .active on corresponding nav-link
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = '#' + entry.target.id;
-      const link = links.find(a => a.getAttribute('href') === id);
-      if (!link) return;
-      if (entry.isIntersecting) {
-        links.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
+  // Custom cursor with inertia
+  const cursor = document.getElementById('cursor');
+  if (cursor) {
+    let x = 0, y = 0, tx = 0, ty = 0;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function move(e) { tx = e.clientX; ty = e.clientY; }
+    function raf() {
+      x = lerp(x, tx, 0.2);
+      y = lerp(y, ty, 0.2);
+      cursor.style.transform = `translate(${x - 11}px, ${y - 11}px)`; // center ~11px radius
+      requestAnimationFrame(raf);
+    }
+    window.addEventListener('pointermove', move, { passive: true });
+    requestAnimationFrame(raf);
+
+    // Emphasize over interactive elements
+    const hoverables = 'a, button, .frame';
+    document.addEventListener('mouseover', (e) => {
+      if ((e.target instanceof Element) && e.target.closest(hoverables)) {
+        cursor.style.transform += ' scale(1.2)';
       }
     });
-  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.1 });
-
-  sections.forEach(sec => sec && sectionObserver.observe(sec));
-})();
-
-// Scroll animations using IntersectionObserver
-// - Adds .in-view to .reveal elements when they enter viewport
-(function () {
-  const revealEls = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    revealEls.forEach(el => el.classList.add('in-view'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
+    document.addEventListener('mouseout', (e) => {
+      if ((e.target instanceof Element) && e.target.closest(hoverables)) {
+        // reset scale by rewriting translate only
+        cursor.style.transform = `translate(${x - 11}px, ${y - 11}px)`;
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
-  revealEls.forEach(el => io.observe(el));
-})();
-
-// Contact form client-side validation
-// - Validates required fields and basic email format
-// - Shows success/error message (no backend)
-(function () {
-  const form = document.getElementById('contact-form');
-  const messageEl = document.getElementById('form-message');
-  if (!form) return;
-
-  function setError(input, msg) {
-    input.setAttribute('aria-invalid', 'true');
-    messageEl.textContent = msg;
-    messageEl.style.color = '#ef4444';
   }
-
-  function clearError(input) {
-    input.removeAttribute('aria-invalid');
-    messageEl.textContent = '';
-  }
-
-  function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = /** @type {HTMLInputElement} */(document.getElementById('name'));
-    const email = /** @type {HTMLInputElement} */(document.getElementById('email'));
-    const message = /** @type {HTMLTextAreaElement} */(document.getElementById('message'));
-
-    // Basic validations
-    if (!name.value.trim()) { setError(name, 'Please enter your name.'); return; } else { clearError(name); }
-    if (!email.value.trim()) { setError(email, 'Please enter your email.'); return; } else if (!isValidEmail(email.value)) { setError(email, 'Please enter a valid email address.'); return; } else { clearError(email); }
-    if (!message.value.trim()) { setError(message, 'Please enter your message.'); return; } else { clearError(message); }
-
-    // Success
-    messageEl.style.color = 'green';
-    messageEl.textContent = 'Thank you! Your message has been prepared locally. (No backend configured)';
-    form.reset();
-  });
 })();
